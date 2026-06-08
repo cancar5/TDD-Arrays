@@ -9,10 +9,16 @@
  * @example
  * getFirst([true,false,true]); // true
  */
+// let firstNumbers = [1, 2, 3];
+// let firstLetters = ["a", "b", "c"];
+// let firstBoolean = [true, false, true];
+
+//array is already the name of a list(array)
+
 export function getFirst(array) {
   // TODO
+  return array[0];
 }
-
 /**
  * @param {T[]} array - an array of elements of type T
  * @returns {T} the last element of the array
@@ -26,6 +32,7 @@ export function getFirst(array) {
  */
 export function getLast(array) {
   // TODO
+  return array[array.length - 1];
 }
 
 /**
@@ -43,6 +50,10 @@ export function getLast(array) {
  */
 export function getFirstLast(array) {
   // TODO
+
+  if (array.length === 0) return [];
+  if (array.length === 1) return array;
+  return array[(0, 1)];
 }
 
 /**
@@ -60,6 +71,12 @@ export function getFirstLast(array) {
  */
 export function sharesFirstLetter(str1, str2) {
   // TODO
+
+  if (str1[0] === 0 && str2[0] === 0) {
+    return true;
+  } else {
+    return false;
+  }
 }
 
 /**
@@ -75,6 +92,11 @@ export function sharesFirstLetter(str1, str2) {
  */
 export function quintuple(numbers) {
   // TODO
+  let result = [];
+  for (let num of numbers) {
+    result.push((num *= 5));
+  }
+  return result;
 }
 
 /**
@@ -83,6 +105,7 @@ export function quintuple(numbers) {
  * in which case add "es" instead.
  *
  * Hint: Look up `endsWith` on MDN!
+//  * determines whether a string ends with the characters of this string, returning true or false as appropriate
  *
  * @param {string[]} - an array of singular nouns
  * @returns {string[]} an array of the plural forms of those nouns
@@ -96,6 +119,15 @@ export function quintuple(numbers) {
  */
 export function pluralize(words) {
   // TODO
+  let pluralNouns = [];
+  for (let element of words) {
+    if (element.endsWith("s")) {
+      pluralNouns.push(element + "es");
+    } else {
+      pluralNouns.push(element + "s");
+    }
+  }
+  return pluralNouns;
 }
 
 /**
@@ -111,8 +143,18 @@ export function pluralize(words) {
  * @example
  * countAttendance([]); // 0
  */
+
+//for of gives you value
+//every element is being printed out on screen
 export function countAttendance(attendance) {
   // TODO
+  let number = 0;
+  for (let element of attendance) {
+    if (element) {
+      number += 1;
+    }
+  }
+  return number;
 }
 
 /**
@@ -129,6 +171,16 @@ export function countAttendance(attendance) {
  */
 export function getLongestWord(sentence) {
   // TODO
+  if (sentence.length === 0) return null;
+  for (let element of sentence) {
+    if (element.length > sentence.length) {
+      return element;
+    }
+    if (element.length >= element);
+    {
+      return sentence[0];
+    }
+  }
 }
 
 /**
@@ -146,6 +198,16 @@ export function getLongestWord(sentence) {
  */
 export function findSong(playlist, song) {
   // TODO
+  // looking for index, so neede for loop
+  // start. stop. step.
+
+  for (let i = 0; i < playlist.length; i++) {
+    return i - 1;
+
+    if (playlist[i] === song) {
+      return i;
+    }
+  }
 }
 
 /**
@@ -163,4 +225,17 @@ export function findSong(playlist, song) {
  */
 export function findSpy(map) {
   // TODO
+  let spy = 0;
+  if (map.length === 0 || spy === 0) return null;
+
+  for (let element of map) {
+    if (element.length === 0) return null;
+
+    {
+      for (let x = 0; x < map.length; x++)
+        for (let y = 0; y < map[x].length; y++) {
+          return [x];
+        }
+    }
+  }
 }
